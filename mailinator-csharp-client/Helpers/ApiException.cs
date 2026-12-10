@@ -8,7 +8,16 @@ namespace mailinator_csharp_client.Helpers
         public ApiException() { }
 
         public ApiException(HttpStatusCode httpStatusCode, string statusDescription, string content, string errorMessage)
-                      : this(BuildErrorMessage(httpStatusCode, statusDescription, content, errorMessage))
+                      : this(httpStatusCode, statusDescription, content, errorMessage, null)
+        {
+        }
+
+        /// <summary>
+        /// Creates an exception for a failed API call and keeps the underlying cause, such as a
+        /// connection, timeout or JSON deserialization error, as <see cref="Exception.InnerException"/>.
+        /// </summary>
+        public ApiException(HttpStatusCode httpStatusCode, string statusDescription, string content, string errorMessage, Exception innerException)
+                      : base(BuildErrorMessage(httpStatusCode, statusDescription, content, errorMessage), innerException)
         {
             HttpStatusCode = httpStatusCode;
             StatusDescription = statusDescription;

@@ -13,7 +13,14 @@ namespace mailinator_csharp_client.Clients.HttpClient
 		private const int TIMEOUT_MS = 125 * 1000;
 		private readonly RestClient restClient;
 
-        public HttpClient(string baseUri)
+        public HttpClient(string baseUri) : this(baseUri, (HttpMessageHandler)null)
+        {
+        }
+
+        /// <summary>
+        /// Creates a client that sends requests through <paramref name="messageHandler"/>. Used by offline tests.
+        /// </summary>
+        internal HttpClient(string baseUri, HttpMessageHandler messageHandler)
         {
             // Set UserAgent header with SDK version automatically
             var assembly = Assembly.GetExecutingAssembly();
@@ -30,6 +37,9 @@ namespace mailinator_csharp_client.Clients.HttpClient
 				UserAgent = userAgent,
                 BaseUrl = new Uri(baseUri)
             };
+
+            if (messageHandler != null)
+                options.ConfigureMessageHandler = _ => messageHandler;
 
             restClient = new RestClient(options, configureSerialization: s => s.UseSerializer(() => new DynamicJsonSerializer()));
         }
@@ -49,7 +59,7 @@ namespace mailinator_csharp_client.Clients.HttpClient
 			var response = await restClient.ExecuteAsync<T>(request);
 
 			if (!response.IsSuccessful)
-				throw new ApiException(response.StatusCode, response.StatusDescription, response.Content, response.ErrorMessage);
+				throw new ApiException(response.StatusCode, response.StatusDescription, response.Content, response.ErrorMessage, response.ErrorException);
 
 			return response.Data;
 		}
@@ -59,7 +69,7 @@ namespace mailinator_csharp_client.Clients.HttpClient
 			var response = await restClient.ExecuteAsync(request);
 
 			if (!response.IsSuccessful)
-				throw new ApiException(response.StatusCode, response.StatusDescription, response.Content, response.ErrorMessage);
+				throw new ApiException(response.StatusCode, response.StatusDescription, response.Content, response.ErrorMessage, response.ErrorException);
 
 			return customDeserializationFunction(response);
 		}

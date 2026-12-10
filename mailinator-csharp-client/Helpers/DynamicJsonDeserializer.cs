@@ -34,6 +34,9 @@ namespace mailinator_csharp_client.Helpers
                     new JsonSerializerSettings
                     {
                         NullValueHandling = NullValueHandling.Ignore,
+                        // Keep date-like strings as strings in loosely typed members such as message headers.
+                        // Members declared as DateTime still parse.
+                        DateParseHandling = DateParseHandling.None,
                         Converters = new JsonConverter[] { }
                     });
             }

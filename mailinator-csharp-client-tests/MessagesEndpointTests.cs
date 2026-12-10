@@ -62,6 +62,8 @@ namespace mailinator_csharp_client_tests
             Assert.IsNotNull(response);
             Assert.IsNotNull(response.Headers);
             Assert.IsTrue(response.Headers.Count > 0, "The configured email should have SMTP headers.");
+            foreach (var header in response.Headers)
+                Assert.IsFalse(header.Value is DateTime, $"Header '{header.Key}' should keep its original string value.");
         }
 
         [TestMethod, TestCategory("Messages.ListDomainMessagesAsync")]

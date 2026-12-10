@@ -29,4 +29,8 @@
 	<None Include="..\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="mailinator-csharp-client-unit-tests" />
+  </ItemGroup>
+
 </Project>

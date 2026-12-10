@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 The format is based on *Keep a Changelog* and this project aims to follow *Semantic Versioning*.
 
+## [Unreleased]
+
+### Added
+
+- `ApiException(HttpStatusCode, string, string, string, Exception)` constructor, which also sets `InnerException`. The existing four-argument constructor is unchanged and leaves `InnerException` null.
+- Offline tests that send requests through the SDK's HTTP client with a stubbed message handler, and a live test of transport failures on .NET Framework.
+
+### Fixed
+
+- An `ApiException` thrown by an API call now includes the underlying exception as `InnerException`. Previously only that exception's message was kept, in `ErrorMessage`, so callers lost its type and stack trace for transport failures such as connection, DNS or timeout errors, and for 2xx responses whose JSON could not be deserialized. For HTTP error statuses, `InnerException` is RestSharp's `HttpRequestException`. `HttpStatusCode`, `Content` and `ErrorMessage` keep their current values.
+- Header values that look like ISO 8601 timestamps (for example `2026-12-04T10:00:00Z`) in `Message.Headers` and `GetMessageHeadersResponse.Headers` now keep their original string value instead of becoming `DateTime`. Code that cast such a value to `DateTime` must parse the string instead. Members declared as `DateTime`, such as `GetTeamInfoResponse.ServerTime`, still parse as before.
+
 ## [2.0.0] - 2026-09-28
 
 ### Breaking changes
