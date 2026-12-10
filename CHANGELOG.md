@@ -11,6 +11,11 @@ The format is based on *Keep a Changelog* and this project aims to follow *Seman
 - `ApiException(HttpStatusCode, string, string, string, Exception)` constructor, which also sets `InnerException`. The existing four-argument constructor is unchanged and leaves `InnerException` null.
 - Offline tests that send requests through the SDK's HTTP client with a stubbed message handler, and a live test of transport failures on .NET Framework.
 
+### Changed
+
+- The offline unit tests now also run on .NET Framework 4.7.2 against the SDK's `net471` build, in addition to .NET 8 against the `netstandard2.0` build, so CI covers both shipped builds. The unit-test lock file pins `Microsoft.NETFramework.ReferenceAssemblies` `1.0.3` for that target.
+- `FetchInboxAsync` and `ListDomainMessagesAsync` now send the `full` and `decode_subject` query parameters as lowercase `true`/`false`, which the OpenAPI specification defines, instead of `True`/`False`. The API currently accepts both forms, so responses are unchanged.
+
 ### Fixed
 
 - An `ApiException` thrown by an API call now includes the underlying exception as `InnerException`. Previously only that exception's message was kept, in `ErrorMessage`, so callers lost its type and stack trace for transport failures such as connection, DNS or timeout errors, and for 2xx responses whose JSON could not be deserialized. For HTTP error statuses, `InnerException` is RestSharp's `HttpRequestException`. `HttpStatusCode`, `Content` and `ErrorMessage` keep their current values.

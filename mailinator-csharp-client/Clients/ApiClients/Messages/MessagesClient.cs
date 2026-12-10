@@ -122,9 +122,9 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddSafeQueryParameter("skip", request.Skip.ToString());
             requestObject.AddSafeQueryParameter("limit", request.Limit.ToString());
             requestObject.AddSafeQueryParameter("sort", SerializeSort(request.Sort));
-            requestObject.AddSafeQueryParameter("decode_subject", request.DecodeSubject.ToString());
+            requestObject.AddSafeQueryParameter("decode_subject", request.DecodeSubject.ToQueryValue());
             requestObject.AddSafeQueryParameter("cursor", request.Cursor);
-            requestObject.AddSafeQueryParameter("full", request.Full?.ToString());
+            requestObject.AddSafeQueryParameter("full", request.Full?.ToQueryValue());
             requestObject.AddSafeQueryParameter("delete", request.Delete);
             requestObject.AddSafeQueryParameter("wait", request.Wait);
 
@@ -154,9 +154,9 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddSafeQueryParameter("skip", request.Skip.ToString());
             requestObject.AddSafeQueryParameter("limit", request.Limit.ToString());
             requestObject.AddSafeQueryParameter("sort", SerializeSort(request.Sort));
-            requestObject.AddSafeQueryParameter("decode_subject", request.DecodeSubject.ToString());
+            requestObject.AddSafeQueryParameter("decode_subject", request.DecodeSubject.ToQueryValue());
             requestObject.AddSafeQueryParameter("cursor", request.Cursor?.ToString());
-            requestObject.AddSafeQueryParameter("full", request.Full?.ToString());
+            requestObject.AddSafeQueryParameter("full", request.Full?.ToQueryValue());
             requestObject.AddSafeQueryParameter("delete", request.Delete?.ToString());
             requestObject.AddSafeQueryParameter("wait", request.Wait?.ToString());
 
