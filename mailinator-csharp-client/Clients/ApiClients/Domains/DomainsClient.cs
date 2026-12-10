@@ -31,7 +31,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Domains
         {
             var requestObject = httpClient.GetRequest(endpointUrl + "/", Method.Get);
 
-            var response = await httpClient.ExecuteAsync<GetAllDomainsResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetAllDomainsResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -45,7 +45,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Domains
             var requestObject = httpClient.GetRequest(endpointUrl + "/{domain_id}", Method.Get);
             requestObject.AddUrlSegment("domain_id", request.DomainId);
 
-            var response = await httpClient.ExecuteAsync<GetDomainResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetDomainResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -60,7 +60,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Domains
             var requestObject = httpClient.GetRequest(endpointUrl + "/{domain_id}", Method.Post);
             requestObject.AddUrlSegment("domain_id", request.Name);
 
-            var response = await httpClient.ExecuteAsync<CreateDomainResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<CreateDomainResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -75,7 +75,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Domains
             var requestObject = httpClient.GetRequest(endpointUrl + "/{domain_id}", Method.Delete);
             requestObject.AddUrlSegment("domain_id", request.DomainId);
 
-            var response = await httpClient.ExecuteAsync<DeleteDomainResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<DeleteDomainResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
     }

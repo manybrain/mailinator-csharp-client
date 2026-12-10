@@ -15,6 +15,7 @@ The format is based on *Keep a Changelog* and this project aims to follow *Seman
 
 - An `ApiException` thrown by an API call now includes the underlying exception as `InnerException`. Previously only that exception's message was kept, in `ErrorMessage`, so callers lost its type and stack trace for transport failures such as connection, DNS or timeout errors, and for 2xx responses whose JSON could not be deserialized. For HTTP error statuses, `InnerException` is RestSharp's `HttpRequestException`. `HttpStatusCode`, `Content` and `ErrorMessage` keep their current values.
 - Header values that look like ISO 8601 timestamps (for example `2026-12-04T10:00:00Z`) in `Message.Headers` and `GetMessageHeadersResponse.Headers` now keep their original string value instead of becoming `DateTime`. Code that cast such a value to `DateTime` must parse the string instead. Members declared as `DateTime`, such as `GetTeamInfoResponse.ServerTime`, still parse as before.
+- SDK calls no longer hang when a caller blocks on them with `.Result` or `.Wait()` from a UI thread (WinForms, WPF) or a classic ASP.NET request. Every `await` in the SDK now uses `ConfigureAwait(false)`, and the SDK build fails if one doesn't (analyzer rule CA2007). Offline tests and a live .NET Framework test cover the blocking call.
 
 ## [2.0.0] - 2026-09-28
 

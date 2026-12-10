@@ -56,7 +56,7 @@ namespace mailinator_csharp_client.Clients.HttpClient
 
 		public async Task<T> ExecuteAsync<T>(RestRequest request)
 		{
-			var response = await restClient.ExecuteAsync<T>(request);
+			var response = await restClient.ExecuteAsync<T>(request).ConfigureAwait(false);
 
 			if (!response.IsSuccessful)
 				throw new ApiException(response.StatusCode, response.StatusDescription, response.Content, response.ErrorMessage, response.ErrorException);
@@ -66,7 +66,7 @@ namespace mailinator_csharp_client.Clients.HttpClient
 
 		public async Task<T> ExecuteAsync<T>(RestRequest request, Func<RestResponse, T> customDeserializationFunction)
 		{
-			var response = await restClient.ExecuteAsync(request);
+			var response = await restClient.ExecuteAsync(request).ConfigureAwait(false);
 
 			if (!response.IsSuccessful)
 				throw new ApiException(response.StatusCode, response.StatusDescription, response.Content, response.ErrorMessage, response.ErrorException);

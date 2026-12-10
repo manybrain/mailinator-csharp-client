@@ -39,7 +39,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Rules
 
             requestObject.AddJsonBody(request.Rule);
 
-            var response = await httpClient.ExecuteAsync<CreateRuleResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<CreateRuleResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -55,7 +55,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Rules
             requestObject.AddUrlSegment("domain_id", request.DomainId);
             requestObject.AddUrlSegment("ruleId", request.RuleId);
 
-            var response = await httpClient.ExecuteAsync<EnableRuleResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<EnableRuleResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -71,7 +71,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Rules
             requestObject.AddUrlSegment("domain_id", request.DomainId);
             requestObject.AddUrlSegment("ruleId", request.RuleId);
 
-            var response = await httpClient.ExecuteAsync<DisableRuleResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<DisableRuleResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -86,7 +86,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Rules
             var requestObject = httpClient.GetRequest(endpointUrl + "/{domain_id}/rules", Method.Get);
             requestObject.AddUrlSegment("domain_id", request.DomainId);
 
-            var response = await httpClient.ExecuteAsync<GetAllRulesResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetAllRulesResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -102,7 +102,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Rules
             requestObject.AddUrlSegment("domain_id", request.DomainId);
             requestObject.AddUrlSegment("ruleId", request.RuleId);
 
-            var response = await httpClient.ExecuteAsync<GetRuleResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetRuleResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -118,7 +118,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Rules
             requestObject.AddUrlSegment("domain_id", request.DomainId);
             requestObject.AddUrlSegment("ruleId", request.RuleId);
 
-            var response = await httpClient.ExecuteAsync<DeleteRuleResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<DeleteRuleResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
     }

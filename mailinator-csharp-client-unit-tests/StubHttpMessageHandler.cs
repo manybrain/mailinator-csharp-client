@@ -11,10 +11,12 @@ namespace mailinator_csharp_client_unit_tests
     internal sealed class StubHttpMessageHandler : HttpMessageHandler
     {
         private readonly Func<HttpRequestMessage, HttpResponseMessage> respond;
+        private readonly bool completeAsynchronously;
 
-        private StubHttpMessageHandler(Func<HttpRequestMessage, HttpResponseMessage> respond)
+        private StubHttpMessageHandler(Func<HttpRequestMessage, HttpResponseMessage> respond, bool completeAsynchronously = false)
         {
             this.respond = respond;
+            this.completeAsynchronously = completeAsynchronously;
         }
 
         public static StubHttpMessageHandler Throwing(Exception exception)
@@ -24,15 +26,32 @@ namespace mailinator_csharp_client_unit_tests
 
         public static StubHttpMessageHandler Json(HttpStatusCode statusCode, string body)
         {
-            return new StubHttpMessageHandler(_ => new HttpResponseMessage(statusCode)
-            {
-                Content = new StringContent(body, Encoding.UTF8, "application/json")
-            });
+            return new StubHttpMessageHandler(request => JsonResponse(statusCode, body));
         }
 
-        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        /// <summary>
+        /// Like <see cref="Json"/>, but responds later on a thread-pool thread, as a real network response does.
+        /// Awaits on the response then resume through the caller's SynchronizationContext unless they opt out.
+        /// </summary>
+        public static StubHttpMessageHandler JsonAfterDelay(HttpStatusCode statusCode, string body)
         {
-            return Task.FromResult(respond(request));
+            return new StubHttpMessageHandler(request => JsonResponse(statusCode, body), completeAsynchronously: true);
+        }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            if (completeAsynchronously)
+                await Task.Delay(10, cancellationToken).ConfigureAwait(false);
+
+            return respond(request);
+        }
+
+        private static HttpResponseMessage JsonResponse(HttpStatusCode statusCode, string body)
+        {
+            return new HttpResponseMessage(statusCode)
+            {
+                Content = new StringContent(body, Encoding.UTF8, "application/json")
+            };
         }
     }
 }

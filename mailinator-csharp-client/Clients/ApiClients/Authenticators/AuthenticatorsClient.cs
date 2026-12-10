@@ -33,7 +33,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Authenticators
 
             requestObject.AddUrlSegment("totp_secret_key", request.TotpSecretKey);
 
-            var response = await httpClient.ExecuteAsync<InstantTOTP2FACodeResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<InstantTOTP2FACodeResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -46,7 +46,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Authenticators
         {
             var requestObject = httpClient.GetRequest(endpointUrl + "authenticators", Method.Get);
 
-            var response = await httpClient.ExecuteAsync<GetAuthenticatorsResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetAuthenticatorsResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -61,7 +61,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Authenticators
 
             requestObject.AddUrlSegment("auth_id", request.Id);
 
-            var response = await httpClient.ExecuteAsync<GetAuthenticatorsByIdResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetAuthenticatorsByIdResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -75,7 +75,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Authenticators
         {
             var requestObject = httpClient.GetRequest(endpointUrl + "authenticator", Method.Get);
 
-            var response = await httpClient.ExecuteAsync<GetAuthenticatorResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetAuthenticatorResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -91,7 +91,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Authenticators
 
             requestObject.AddUrlSegment("auth_id", request.Id);
 
-            var response = await httpClient.ExecuteAsync<GetAuthenticatorByIdResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetAuthenticatorByIdResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
     }
