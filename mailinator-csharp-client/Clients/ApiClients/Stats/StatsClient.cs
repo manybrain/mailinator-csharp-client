@@ -31,7 +31,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Stats
         {
             var requestObject = httpClient.GetRequest(endpointUrl + "team/stats", Method.Get);
             
-            var response = await httpClient.ExecuteAsync<GetTeamStatsResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetTeamStatsResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -43,7 +43,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Stats
         {
             var requestObject = httpClient.GetRequest(endpointUrl + "/team", Method.Get);
 
-            var response = await httpClient.ExecuteAsync<GetTeamResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetTeamResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -55,7 +55,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Stats
         {
             var requestObject = httpClient.GetRequest(endpointUrl + "/teaminfo", Method.Get);
 
-            var response = await httpClient.ExecuteAsync<GetTeamInfoResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetTeamInfoResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
     }

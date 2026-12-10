@@ -33,7 +33,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Webhooks
             requestObject.AddSafeQueryParameter("whtoken", request.WebhookToken);
             requestObject.AddJsonBody(request.Webhook);
 
-            var response = await httpClient.ExecuteAsync<PostWebhookMessageResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<PostWebhookMessageResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -46,7 +46,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Webhooks
             requestObject.AddSafeQueryParameter("whtoken", request.WebhookToken);
             requestObject.AddJsonBody(request.Webhook);
 
-            var response = await httpClient.ExecuteAsync<PostWebhookMessageResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<PostWebhookMessageResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -67,7 +67,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Webhooks
 
             requestObject.AddJsonBody(request.Webhook);
 
-            var response = await httpClient.ExecuteAsync<PrivateWebhookResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<PrivateWebhookResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -89,7 +89,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Webhooks
 
             requestObject.AddJsonBody(request.Webhook);
 
-            var response = await httpClient.ExecuteAsync<PrivateWebhookResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<PrivateWebhookResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -109,7 +109,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Webhooks
 
             requestObject.AddJsonBody(request.Webhook);
 
-            var response = await httpClient.ExecuteAsync<PrivateCustomServiceWebhookResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<PrivateCustomServiceWebhookResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -129,7 +129,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Webhooks
 
             requestObject.AddJsonBody(request.Webhook);
 
-            var response = await httpClient.ExecuteAsync<PrivateCustomServiceWebhookResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<PrivateCustomServiceWebhookResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
     }

@@ -19,6 +19,8 @@
     <AssemblyVersion>2.0.0</AssemblyVersion>
     <FileVersion>2.0.0</FileVersion>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <!-- Runs the .NET analyzers on these older target frameworks so .editorconfig can enforce CA2007. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,6 +29,10 @@
     <PackageReference Include="RestSharp" Version="114.0.0" />
 	<PackageReference Include="System.Text.Json" Version="10.0.12" />
 	<None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="mailinator-csharp-client-unit-tests" />
   </ItemGroup>
 
 </Project>

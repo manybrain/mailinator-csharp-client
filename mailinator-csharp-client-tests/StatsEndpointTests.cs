@@ -25,6 +25,7 @@ namespace mailinator_csharp_client_tests
         {
             var response = await mailinatorClient.StatsClient.GetTeamInfoAsync();
             Assert.IsTrue(response != null);
+            Assert.AreNotEqual(default(System.DateTime), response.ServerTime, "server_time should still parse as a DateTime.");
         }
     }
 }

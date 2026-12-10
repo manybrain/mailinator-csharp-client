@@ -4,13 +4,15 @@ The repository has two distinct MSTest suites: fast offline unit tests and legac
 
 ## Offline unit tests
 
-The .NET 8 unit-test project verifies request construction for every public async SDK operation without making network calls. It asserts each operation's HTTP method, route, path/query parameters, and JSON body where applicable:
+The unit-test project verifies request construction for every public async SDK operation without making network calls. It asserts each operation's HTTP method, route, path/query parameters, and JSON body where applicable:
 
 ```sh
 dotnet test mailinator-csharp-client-unit-tests/mailinator-csharp-client-unit-tests.csproj
 ```
 
 These tests do not require Mailinator credentials.
+
+The project targets both `net8.0` and `net472`, so every test runs twice: on .NET 8 against the SDK's `netstandard2.0` build, and on .NET Framework 4.7.2 against its `net471` build. `SdkBuildSelectionTests` checks that each run loads the intended build. The .NET Framework run needs Windows; on Linux or macOS, add `--framework net8.0`.
 
 ## Live integration tests
 

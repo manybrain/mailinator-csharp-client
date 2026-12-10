@@ -62,6 +62,8 @@ namespace mailinator_csharp_client_tests
             Assert.IsNotNull(response);
             Assert.IsNotNull(response.Headers);
             Assert.IsTrue(response.Headers.Count > 0, "The configured email should have SMTP headers.");
+            foreach (var header in response.Headers)
+                Assert.IsFalse(header.Value is DateTime, $"Header '{header.Key}' should keep its original string value.");
         }
 
         [TestMethod, TestCategory("Messages.ListDomainMessagesAsync")]
@@ -204,13 +206,26 @@ namespace mailinator_csharp_client_tests
             var response = await mailinatorClient.MessagesClient.FetchMessageAsync(request);
             Assert.IsTrue(response != null);
 
-            Thread.Sleep(45 * 1000);
-
-            var exception = await Assert.ThrowsExactlyAsync<ApiException>(async () =>
+            // `delete` is only a minimum delay before the message is scheduled for deletion; in testing,
+            // removal took about 2 to 2.5 minutes. Poll without `delete` so the checks can't reschedule it.
+            var pollRequest = new FetchMessageRequest() { Domain = domain, MessageId = message?.Id };
+            var deadline = DateTime.UtcNow.AddMinutes(5);
+            ApiException exception = null;
+            while (exception == null && DateTime.UtcNow < deadline)
             {
-                await mailinatorClient.MessagesClient.FetchMessageAsync(request);
-            });
-            Assert.AreEqual(System.Net.HttpStatusCode.NotFound, exception.HttpStatusCode);
+                await Task.Delay(TimeSpan.FromSeconds(15));
+                try
+                {
+                    await mailinatorClient.MessagesClient.FetchMessageAsync(pollRequest);
+                }
+                catch (ApiException fetchException)
+                {
+                    exception = fetchException;
+                }
+            }
+
+            Assert.IsNotNull(exception, "The message was still available 5 minutes after it was fetched with delete=30s.");
+            AssertHttpErrorStatus(exception);
         }
 
         [TestMethod, TestCategory("Messages.FetchMessageWhenMessageDoesNotExistAsync")]
@@ -221,7 +236,7 @@ namespace mailinator_csharp_client_tests
             {
                 await mailinatorClient.MessagesClient.FetchMessageAsync(request);
             });
-            Assert.AreEqual(System.Net.HttpStatusCode.NotFound, exception.HttpStatusCode);
+            AssertHttpErrorStatus(exception);
         }
 
         [TestMethod, TestCategory("Messages.FetchInboxMessageAsync")]
@@ -246,7 +261,16 @@ namespace mailinator_csharp_client_tests
             {
                 await mailinatorClient.MessagesClient.FetchInboxMessageAsync(request);
             });
-            Assert.AreEqual(System.Net.HttpStatusCode.NotFound, exception.HttpStatusCode);
+            AssertHttpErrorStatus(exception);
+        }
+
+        // The spec documents only a generic error response for a missing message, and the live API
+        // has returned both 404 and 500, so accept any HTTP error status. A status of 0 means the
+        // request never got a response and still fails.
+        private static void AssertHttpErrorStatus(ApiException exception)
+        {
+            var status = (int)exception.HttpStatusCode;
+            Assert.IsTrue(status >= 400 && status < 600, $"Expected an HTTP error status, but got {status}.");
         }
 
         [TestMethod, TestCategory("Messages.FetchSMSMessagesAsync")]

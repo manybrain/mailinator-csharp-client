@@ -1,0 +1,5 @@
+[*.cs]
+# SDK code must not resume on the caller's SynchronizationContext: a .NET Framework UI or ASP.NET
+# caller that blocks on an SDK call with .Result would hang. Use .ConfigureAwait(false) on every await.
+# See SynchronizationContextTests in the unit-test project.
+dotnet_diagnostic.CA2007.severity = error

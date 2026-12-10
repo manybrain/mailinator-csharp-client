@@ -45,7 +45,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<GetMessageTextResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetMessageTextResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -60,7 +60,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<GetMessageTextPlainResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetMessageTextPlainResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -75,7 +75,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<GetMessageTextHtmlResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetMessageTextHtmlResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -90,7 +90,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<GetMessageSummaryResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetMessageSummaryResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -105,7 +105,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<GetMessageHeadersResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<GetMessageHeadersResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -122,13 +122,13 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddSafeQueryParameter("skip", request.Skip.ToString());
             requestObject.AddSafeQueryParameter("limit", request.Limit.ToString());
             requestObject.AddSafeQueryParameter("sort", SerializeSort(request.Sort));
-            requestObject.AddSafeQueryParameter("decode_subject", request.DecodeSubject.ToString());
+            requestObject.AddSafeQueryParameter("decode_subject", request.DecodeSubject.ToQueryValue());
             requestObject.AddSafeQueryParameter("cursor", request.Cursor);
-            requestObject.AddSafeQueryParameter("full", request.Full?.ToString());
+            requestObject.AddSafeQueryParameter("full", request.Full?.ToQueryValue());
             requestObject.AddSafeQueryParameter("delete", request.Delete);
             requestObject.AddSafeQueryParameter("wait", request.Wait);
 
-            var response = await httpClient.ExecuteAsync<FetchInboxResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchInboxResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -154,13 +154,13 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddSafeQueryParameter("skip", request.Skip.ToString());
             requestObject.AddSafeQueryParameter("limit", request.Limit.ToString());
             requestObject.AddSafeQueryParameter("sort", SerializeSort(request.Sort));
-            requestObject.AddSafeQueryParameter("decode_subject", request.DecodeSubject.ToString());
+            requestObject.AddSafeQueryParameter("decode_subject", request.DecodeSubject.ToQueryValue());
             requestObject.AddSafeQueryParameter("cursor", request.Cursor?.ToString());
-            requestObject.AddSafeQueryParameter("full", request.Full?.ToString());
+            requestObject.AddSafeQueryParameter("full", request.Full?.ToQueryValue());
             requestObject.AddSafeQueryParameter("delete", request.Delete?.ToString());
             requestObject.AddSafeQueryParameter("wait", request.Wait?.ToString());
 
-            var response = await httpClient.ExecuteAsync<FetchInboxResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchInboxResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -177,7 +177,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("messageId", request.MessageId);
             requestObject.AddSafeQueryParameter("delete", request.Delete?.ToString());
 
-            var response = await httpClient.ExecuteAsync<FetchInboxMessageResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchInboxMessageResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -194,7 +194,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
 
             requestObject.AddSafeQueryParameter("delete", request.Delete?.ToString());
 
-            var response = await httpClient.ExecuteAsync<FetchMessageResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchMessageResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -209,7 +209,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("teamSMSNumber", request.TeamSMSNumber);
 
-            var response = await httpClient.ExecuteAsync<FetchSMSMessagesResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchSMSMessagesResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -225,7 +225,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("inbox", request.Inbox);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<FetchInboxMessageAttachmentsResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchInboxMessageAttachmentsResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -240,7 +240,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<FetchMessageAttachmentsResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchMessageAttachmentsResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -265,7 +265,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
                     Content = restResponse.Content,
                     ContentType = restResponse.ContentType
                 };
-            });
+            }).ConfigureAwait(false);
 
             return response;
         }
@@ -290,7 +290,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
                     Content = restResponse.Content,
                     ContentType = restResponse.ContentType
                 };
-            });
+            }).ConfigureAwait(false);
 
             return response;
         }
@@ -306,7 +306,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<FetchMessageLinksResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchMessageLinksResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -322,7 +322,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("inbox", request.Inbox);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<FetchInboxMessageLinksResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchInboxMessageLinksResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -337,7 +337,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<FetchMessageLinksFullResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchMessageLinksFullResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -351,7 +351,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             var requestObject = httpClient.GetRequest(endpointUrl + "/{domain}/inboxes", Method.Delete);
             requestObject.AddUrlSegment("domain", request.Domain);
 
-            var response = await httpClient.ExecuteAsync<DeleteAllDomainMessagesResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<DeleteAllDomainMessagesResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -366,7 +366,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("inbox", request.Inbox);
 
-            var response = await httpClient.ExecuteAsync<DeleteAllInboxMessagesResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<DeleteAllInboxMessagesResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -382,7 +382,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("inbox", request.Inbox);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<DeleteMessageResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<DeleteMessageResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -405,7 +405,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             
             requestObject.AddJsonBody(request.Message);
 
-            var response = await httpClient.ExecuteAsync<PostMessageResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<PostMessageResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -420,7 +420,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<FetchMessageSmtpLogResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchMessageSmtpLogResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -436,7 +436,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("inbox", request.Inbox);
             requestObject.AddUrlSegment("messageId", request.MessageId);
 
-            var response = await httpClient.ExecuteAsync<FetchInboxMessageSmtpLogResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchInboxMessageSmtpLogResponse>(requestObject).ConfigureAwait(false);
             return response;
         }
 
@@ -457,7 +457,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
                 {
                     RawData = restResponse.Content
                 };
-            });
+            }).ConfigureAwait(false);
 
             return response;
         }
@@ -480,7 +480,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
                 {
                     RawData = restResponse.Content
                 };
-            });
+            }).ConfigureAwait(false);
 
             return response;
         }
@@ -496,7 +496,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             var requestObject = httpClient.GetRequest(endpointUrl + "/{domain}/messages/*", Method.Get);
             requestObject.AddUrlSegment("domain", request.Domain);
 
-            var response = await httpClient.ExecuteAsync<FetchLatestMessagesResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchLatestMessagesResponse>(requestObject).ConfigureAwait(false);
 
             return response;
         }
@@ -513,7 +513,7 @@ namespace mailinator_csharp_client.Clients.ApiClients.Messages
             requestObject.AddUrlSegment("domain", request.Domain);
             requestObject.AddUrlSegment("inbox", request.Inbox);
 
-            var response = await httpClient.ExecuteAsync<FetchLatestInboxMessagesResponse>(requestObject);
+            var response = await httpClient.ExecuteAsync<FetchLatestInboxMessagesResponse>(requestObject).ConfigureAwait(false);
 
             return response;
         }
